@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Server Status - Aprox Minecraft</title>
+</head>
+<body>
+  <h1>Aprox Minecraft Server Status</h1>
+  <div id="status">Checking...</div>
+
+  <script>
+    fetch('https://api.mcstatus.io/v2/status/java/kot.aprox.net')
+      .then(res => res.json())
+      .then(data => {
+        const status = document.getElementById('status');
+        if (data.online) {
+          status.innerText = `🟢 Online with ${data.players.online} players`;
+        } else {
+          status.innerText = '🔴 Server offline';
+        }
+      })
+      .catch(() => {
+        document.getElementById('status').innerText = 'Error checking status';
+      });
+  </script>
+</body>
+</html>
